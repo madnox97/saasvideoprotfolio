@@ -1,0 +1,23 @@
+var effectNameToRemove = "Gaussian Blur"; // change this to your effect's name
+var comp = app.project.activeItem;
+
+if (comp != null && comp instanceof CompItem) {
+    app.beginUndoGroup("Remove Effect from All Layers");
+
+    for (var i = 1; i <= comp.numLayers; i++) {
+        var layer = comp.layer(i);
+        var effects = layer.property("ADBE Effect Parade");
+
+        if (effects != null) {
+            for (var j = effects.numProperties; j >= 1; j--) {
+                if (effects.property(j).name === effectNameToRemove) {
+                    effects.property(j).remove();
+                }
+            }
+        }
+    }
+
+    app.endUndoGroup();
+} else {
+    alert("Please select a composition.");
+}
